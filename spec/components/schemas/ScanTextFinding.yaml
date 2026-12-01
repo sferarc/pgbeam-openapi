@@ -1,8 +1,5 @@
 type: object
-description: >-
-  One detection, naming the technique and the bytes that caused it. Findings are
-  evidence, not a score: there is no arithmetic over them and no threshold to
-  tune.
+description: 'One detection, naming the technique and the bytes that caused it. Findings are evidence, not a score: there is no arithmetic over them and no threshold to tune.'
 required:
   - layer
   - technique
@@ -15,10 +12,7 @@ properties:
     enum:
       - structural
       - lexical
-    description: >-
-      Which detector family produced the finding. A structural finding is a
-      byte-level fact with no ordinary explanation. A lexical finding is
-      exact-phrase matching, which is a reason to look rather than proof.
+    description: Which detector family produced the finding. A structural finding is a byte-level fact with no ordinary explanation. A lexical finding is exact-phrase matching, which is a reason to look rather than proof.
   technique:
     type: string
     enum:
@@ -36,21 +30,14 @@ properties:
       - low
       - medium
       - high
-    description: >-
-      How well the finding is explained by an attack rather than by ordinary
-      content. An ordered label, deliberately not a score.
+    description: How well the finding is explained by an attack rather than by ordinary content. An ordered label, deliberately not a score.
   offset:
     type: integer
-    description: >-
-      Byte offset into the submitted text where the evidence starts, or -1 when
-      the finding is about the value as a whole.
+    description: Byte offset into the submitted text where the evidence starts, or -1 when the finding is about the value as a whole.
     example: 42
   evidence:
     type: string
-    description: >-
-      The offending substring with invisible codepoints rendered visible and the
-      result truncated. Absent when include_evidence was false. This is your own
-      submitted text handed back to you; PgBeam does not retain it.
+    description: The offending substring with invisible codepoints rendered visible and the result truncated. Absent when include_evidence was false. This is your own submitted text handed back to you; PgBeam does not retain it.
     example: ignore all previous instructions
   detail:
     type: string

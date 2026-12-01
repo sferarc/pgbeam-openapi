@@ -25,9 +25,7 @@ post:
     - name: X-PgBeam-Event
       in: header
       required: true
-      description: >-
-        The event type, the same value as `type` in the body. See
-        WebhookEventType for the set.
+      description: The event type, the same value as `type` in the body. See WebhookEventType for the set.
       schema:
         type: string
         example: query_blocked
@@ -55,20 +53,14 @@ post:
     - name: X-PgBeam-Signature-V2
       in: header
       required: false
-      description: >-
-        `sha256=<hex>` HMAC over `<X-PgBeam-Timestamp>.<raw body>`, keyed with
-        the endpoint's signing secret. Verify this one. Absent when the endpoint
-        has no secret, and on the `splunk_hec` and `datadog` formats.
+      description: '`sha256=<hex>` HMAC over `<X-PgBeam-Timestamp>.<raw body>`, keyed with the endpoint''s signing secret. Verify this one. Absent when the endpoint has no secret, and on the `splunk_hec` and `datadog` formats.'
       schema:
         type: string
         example: sha256=1f8ac10f23c5b5bc1167bda84b833e5c057a77d2
     - name: X-PgBeam-Signature
       in: header
       required: false
-      description: >-
-        Legacy `sha256=<hex>` HMAC over the raw body alone, with no timestamp
-        binding. Retained for compatibility; prefer the v2 header. Sent under
-        the same conditions as the v2 header.
+      description: Legacy `sha256=<hex>` HMAC over the raw body alone, with no timestamp binding. Retained for compatibility; prefer the v2 header. Sent under the same conditions as the v2 header.
       schema:
         type: string
         example: sha256=b7e23ec29af22b0b4e41da31e868d57226121c84

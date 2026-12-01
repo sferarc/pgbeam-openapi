@@ -4,9 +4,7 @@ get:
   operationId: listAuditLogs
   x-feature-flag: agent-gateway
   summary: List agent audit logs
-  description: >-
-    Returns agent statement audit entries for the project, newest first, with
-    optional credential, event, decision, source and date-range filters.
+  description: Returns agent statement audit entries for the project, newest first, with optional credential, event, decision, source and date-range filters.
   tags:
     - Agents
   parameters:
@@ -19,9 +17,7 @@ get:
     - name: before
       in: query
       required: false
-      description: >-
-        Return entries strictly older than this timestamp (keyset pagination
-        cursor).
+      description: Return entries strictly older than this timestamp (keyset pagination cursor).
       schema:
         type: string
         format: date-time

@@ -4,10 +4,7 @@ parameters:
 patch:
   operationId: updateOrgMemberRole
   summary: Change a member's role
-  description: >-
-    Changes what a member is allowed to do. An organization must keep at least
-    one owner, so the last owner cannot be demoted, and `owner` cannot be
-    assigned here: ownership transfer is a separate, higher-privilege flow.
+  description: 'Changes what a member is allowed to do. An organization must keep at least one owner, so the last owner cannot be demoted, and `owner` cannot be assigned here: ownership transfer is a separate, higher-privilege flow.'
   tags:
     - Account
   requestBody:
@@ -38,10 +35,7 @@ patch:
 delete:
   operationId: removeOrgMember
   summary: Remove a member
-  description: >-
-    Removes someone from the organization. An organization must keep at least
-    one owner, so the last remaining owner cannot be removed and cannot be
-    demoted either: transfer ownership first.
+  description: 'Removes someone from the organization. An organization must keep at least one owner, so the last remaining owner cannot be removed and cannot be demoted either: transfer ownership first.'
   tags:
     - Account
   responses:

@@ -18,6 +18,4 @@ properties:
       - redacted
       - hashed
       - nulled
-    description: >-
-      What a demo credential sees. visible is the raw value; redacted returns a
-      fixed token; hashed returns a SHA-256 hex digest; nulled returns NULL.
+    description: What a demo credential sees. visible is the raw value; redacted returns a fixed token; hashed returns a SHA-256 hex digest; nulled returns NULL.

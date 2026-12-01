@@ -1,7 +1,5 @@
 type: object
-description: >-
-  One distinct recorded query and the decision the candidate policy would reach
-  for it.
+description: One distinct recorded query and the decision the candidate policy would reach for it.
 required:
   - query_hash
   - sql
@@ -17,9 +15,7 @@ properties:
     description: Normalized query hash identifying this statement shape.
   sql:
     type: string
-    description: >-
-      The recorded statement (normalized, literals replaced with $N
-      placeholders), from its most recent occurrence.
+    description: The recorded statement (normalized, literals replaced with $N placeholders), from its most recent occurrence.
   statement_kind:
     type: string
     description: Statement kind (select, insert, update, delete, ddl, ...).
@@ -37,9 +33,7 @@ properties:
     description: Newest occurrence in the window.
   recorded_event:
     type: string
-    description: >-
-      The most recent recorded outcome for this query (query, masked, truncated,
-      or blocked).
+    description: The most recent recorded outcome for this query (query, masked, truncated, or blocked).
   recorded_rule:
     type: string
     description: The decision rule recorded with a blocked outcome.
@@ -50,9 +44,6 @@ properties:
       - newly_allowed
       - still_allowed
       - still_blocked
-    description: >-
-      How the candidate decision compares to the recorded outcome. newly_blocked
-      and newly_allowed are the changes worth reviewing before rollout;
-      still_allowed and still_blocked are unchanged.
+    description: How the candidate decision compares to the recorded outcome. newly_blocked and newly_allowed are the changes worth reviewing before rollout; still_allowed and still_blocked are unchanged.
   result:
     $ref: ./DryEvalResult.yaml

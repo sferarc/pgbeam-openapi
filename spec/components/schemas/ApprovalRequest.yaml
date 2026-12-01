@@ -42,12 +42,7 @@ properties:
     type: integer
     format: int64
     nullable: true
-    description: >-
-      Best-effort estimate of how many rows the statement would affect, attached
-      by the data plane when the statement was held. Either the planner estimate
-      from EXPLAIN or the exact count observed in a rolled-back trial execution.
-      Null when no estimate could be made; treat it as an estimate, not a
-      guarantee.
+    description: Best-effort estimate of how many rows the statement would affect, attached by the data plane when the statement was held. Either the planner estimate from EXPLAIN or the exact count observed in a rolled-back trial execution. Null when no estimate could be made; treat it as an estimate, not a guarantee.
   target_tables:
     type: array
     description: Relations the statement touches, from the gateway's parse analysis.
@@ -56,10 +51,7 @@ properties:
   approval_rule_name:
     type: string
     nullable: true
-    description: >-
-      Name of the approval rule that held the statement, as it was named when
-      the statement was held. Null when the policy profile's approval_mode held
-      it rather than a rule.
+    description: Name of the approval rule that held the statement, as it was named when the statement was held. Null when the policy profile's approval_mode held it rather than a rule.
   status:
     type: string
     enum:

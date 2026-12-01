@@ -1,15 +1,10 @@
 name: If-None-Match
 in: header
 required: false
-description: >-
-  Entity tag the client already holds, taken from the `ETag` of an earlier
-  response. When it still matches the current representation the server answers
-  `304 Not Modified` with no body, so a poll that finds nothing changed costs a
-  round trip rather than a transfer.
+description: |-
+  Entity tag the client already holds, taken from the `ETag` of an earlier response. When it still matches the current representation the server answers `304 Not Modified` with no body, so a poll that finds nothing changed costs a round trip rather than a transfer.
 
-
-  A comma-separated list is accepted, and `*` matches any current
-  representation.
+  A comma-separated list is accepted, and `*` matches any current representation.
 schema:
   type: string
   minLength: 1

@@ -1,7 +1,6 @@
 type: string
-description: >
-  Every kind of anomaly alert the platform raises: the five detector kinds, a
-  honeytoken trip, and a high-confidence result-content scan finding.
+description: |
+  Every kind of anomaly alert the platform raises: the five detector kinds, a honeytoken trip, and a high-confidence result-content scan finding.
 enum:
   - volume_spike
   - egress_spike

@@ -3,9 +3,7 @@ parameters:
 get:
   operationId: listSupportCases
   summary: List support cases
-  description: >-
-    Lists support cases for the organization with optional status and search
-    filters.
+  description: Lists support cases for the organization with optional status and search filters.
   tags:
     - Support
   parameters:

@@ -19,9 +19,7 @@ properties:
       - succeeded
       - failed
       - not_applied
-    description: >
-      Whether this operation applied. `not_applied` means the batch was atomic
-      and rolled back, so this operation left no trace whether or not it had run
-      by the time the batch failed.
+    description: |
+      Whether this operation applied. `not_applied` means the batch was atomic and rolled back, so this operation left no trace whether or not it had run by the time the batch failed.
   error:
     $ref: ./BatchOperationError.yaml

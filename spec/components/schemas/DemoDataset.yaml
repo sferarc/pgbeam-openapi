@@ -1,8 +1,5 @@
 type: object
-description: >-
-  The fictional dataset a demo credential reads. It is owned by PgBeam, shared
-  by every concurrent demo, and read-only, so no session can change what another
-  session sees.
+description: The fictional dataset a demo credential reads. It is owned by PgBeam, shared by every concurrent demo, and read-only, so no session can change what another session sees.
 required:
   - schema
   - tables

@@ -4,9 +4,7 @@ get:
   operationId: listAnomalyAlerts
   x-feature-flag: agent-gateway
   summary: List anomaly alerts
-  description: >-
-    Lists anomaly alerts for the project, newest first, optionally filtered by
-    status and kind.
+  description: Lists anomaly alerts for the project, newest first, optionally filtered by status and kind.
   tags:
     - Anomalies
   parameters:

@@ -4,6 +4,5 @@ enum:
   - insert
   - update
   - delete
-description: >
-  The statement kind a template compiles to. Absent on a stored template that no
-  longer compiles, which a data plane skips rather than admits.
+description: |
+  The statement kind a template compiles to. Absent on a stored template that no longer compiles, which a data plane skips rather than admits.

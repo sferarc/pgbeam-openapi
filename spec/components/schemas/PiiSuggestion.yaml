@@ -1,8 +1,5 @@
 type: object
-description: >-
-  A single likely-PII column detected by the scanner, with a recommended masking
-  rule. Suggestions are advisory only: nothing is applied until the operator
-  reviews and adds it to a policy profile.
+description: 'A single likely-PII column detected by the scanner, with a recommended masking rule. Suggestions are advisory only: nothing is applied until the operator reviews and adds it to a policy profile.'
 required:
   - schema
   - table
@@ -52,18 +49,13 @@ properties:
       - redact
       - 'null'
       - hash
-    description: >-
-      Recommended masking kind for this column. hash is suggested for join/group
-      keys (e.g. email), redact for free-text PII, null for highly sensitive
-      secrets.
+    description: Recommended masking kind for this column. hash is suggested for join/group keys (e.g. email), redact for free-text PII, null for highly sensitive secrets.
   confidence:
     type: number
     format: float
     minimum: 0
     maximum: 1
-    description: >-
-      Confidence score in [0,1]. Combines column-name signal and sampled-value
-      signal; higher is stronger evidence.
+    description: Confidence score in [0,1]. Combines column-name signal and sampled-value signal; higher is stronger evidence.
     example: 0.95
   reasons:
     type: array

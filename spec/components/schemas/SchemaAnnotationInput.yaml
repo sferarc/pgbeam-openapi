@@ -1,8 +1,6 @@
 type: object
-description: >
-  Request body for creating or replacing a schema annotation. Keyed by
-  (schema_name, table_name, column_name); an existing annotation with the same
-  key is replaced.
+description: |
+  Request body for creating or replacing a schema annotation. Keyed by (schema_name, table_name, column_name); an existing annotation with the same key is replaced.
 required:
   - table_name
   - description

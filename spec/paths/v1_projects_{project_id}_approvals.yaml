@@ -4,9 +4,7 @@ get:
   operationId: listApprovalRequests
   x-feature-flag: agent-gateway
   summary: List approval requests
-  description: >-
-    Lists approval requests for the project, newest first, optionally filtered
-    by status.
+  description: Lists approval requests for the project, newest first, optionally filtered by status.
   tags:
     - Approvals
   parameters:

@@ -35,10 +35,8 @@ properties:
     $ref: ./DatabaseRole.yaml
   pool_region:
     type: string
-    description: >
-      Region where the connection pool is maintained (near the database). When
-      set and different from the client's edge region, queries are relayed
-      through the pool region's data plane. Empty means direct connection.
+    description: |
+      Region where the connection pool is maintained (near the database). When set and different from the client's edge region, queries are relayed through the pool region's data plane. Empty means direct connection.
     example: us-east-1
   query_timeout_ms:
     type: integer

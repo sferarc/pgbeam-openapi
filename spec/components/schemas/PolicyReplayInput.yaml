@@ -1,8 +1,5 @@
 type: object
-description: >-
-  A window of recorded agent traffic to replay plus the candidate policy to
-  replay it against. Supply exactly one of policy_id (an existing saved policy)
-  or policy (an unsaved draft, e.g. the in-progress editor form).
+description: A window of recorded agent traffic to replay plus the candidate policy to replay it against. Supply exactly one of policy_id (an existing saved policy) or policy (an unsaved draft, e.g. the in-progress editor form).
 properties:
   policy_id:
     type: string
@@ -16,13 +13,7 @@ properties:
     example: cred_01h455vb4pex5vsknk084sn02q
   bound_policy_id:
     type: string
-    description: >-
-      Restrict the replay to traffic recorded for the agent credentials
-      currently bound to this policy profile. Use it to preview a change to a
-      live policy against the traffic that policy actually governs: without it
-      the replay covers every credential in the project, including credentials
-      bound to other profiles, whose behaviour saving this candidate cannot
-      change. Mutually exclusive with credential_id.
+    description: 'Restrict the replay to traffic recorded for the agent credentials currently bound to this policy profile. Use it to preview a change to a live policy against the traffic that policy actually governs: without it the replay covers every credential in the project, including credentials bound to other profiles, whose behaviour saving this candidate cannot change. Mutually exclusive with credential_id.'
     example: pol_01h455vb4pex5vsknk084sn02q
   start_ts:
     type: string
@@ -37,6 +28,4 @@ properties:
     minimum: 1
     maximum: 500
     default: 200
-    description: >-
-      Maximum number of distinct queries to replay, newest first. Traffic is
-      deduplicated by normalized query hash before evaluation.
+    description: Maximum number of distinct queries to replay, newest first. Traffic is deduplicated by normalized query hash before evaluation.

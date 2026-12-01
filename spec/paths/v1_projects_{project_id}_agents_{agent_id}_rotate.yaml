@@ -5,11 +5,7 @@ post:
   operationId: rotateAgentCredential
   x-feature-flag: agent-gateway
   summary: Rotate an agent credential's secrets
-  description: >-
-    Generates a new Postgres password and MCP token for the credential in place,
-    keeping the same id, username, name, and policy. Live connections using the
-    old password are dropped within seconds. The new secrets are returned once
-    and cannot be retrieved again.
+  description: Generates a new Postgres password and MCP token for the credential in place, keeping the same id, username, name, and policy. Live connections using the old password are dropped within seconds. The new secrets are returned once and cannot be retrieved again.
   tags:
     - Agents
   parameters:

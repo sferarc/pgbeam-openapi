@@ -46,11 +46,7 @@ get:
 post:
   operationId: createOrgInvitation
   summary: Invite someone to the organization
-  description: >-
-    Creates an invitation and emails it. Inviting an address that already has a
-    pending invitation returns a conflict rather than a second invitation.
-    `owner` cannot be invited: ownership transfer is a separate,
-    higher-privilege flow.
+  description: 'Creates an invitation and emails it. Inviting an address that already has a pending invitation returns a conflict rather than a second invitation. `owner` cannot be invited: ownership transfer is a separate, higher-privilege flow.'
   tags:
     - Account
   parameters:

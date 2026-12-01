@@ -10,15 +10,10 @@ required:
 properties:
   id:
     type: string
-    description: >-
-      Unique membership identifier. Opaque, with no type prefix. Pass it back as
-      `member_id`.
+    description: Unique membership identifier. Opaque, with no type prefix. Pass it back as `member_id`.
   user_id:
     type: string
-    description: >-
-      The user this membership belongs to. Opaque, with no type prefix. One user
-      has one membership per organization, so this is stable across role changes
-      while the membership lasts.
+    description: The user this membership belongs to. Opaque, with no type prefix. One user has one membership per organization, so this is stable across role changes while the membership lasts.
   email:
     type: string
     description: The member's email address.

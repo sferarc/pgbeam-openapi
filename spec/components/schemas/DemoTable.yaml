@@ -12,9 +12,7 @@ properties:
     example: demo.customers
   reachable:
     type: boolean
-    description: >-
-      False for a table that exists in the database but is deliberately left off
-      the credential's allowlist, so every statement naming it is blocked.
+    description: False for a table that exists in the database but is deliberately left off the credential's allowlist, so every statement naming it is blocked.
   description:
     type: string
     description: What the table holds and which guardrail it demonstrates.

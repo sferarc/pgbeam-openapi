@@ -5,14 +5,7 @@ get:
   operationId: getAuditSessionSummary
   x-feature-flag: agent-gateway
   summary: Summarize one agent session
-  description: >-
-    Groups a session's audit entries into one deterministic summary: the
-    credentials and origins involved, the window it spans, how many statements
-    were allowed, blocked, masked and truncated, the rows and bytes it moved,
-    and the tables it read, wrote and was refused. No model is involved, so the
-    same entries always summarize the same way. Returns metadata only (table
-    names and counts), never row values, and requires the same audit:read
-    permission the list and export endpoints do.
+  description: 'Groups a session''s audit entries into one deterministic summary: the credentials and origins involved, the window it spans, how many statements were allowed, blocked, masked and truncated, the rows and bytes it moved, and the tables it read, wrote and was refused. No model is involved, so the same entries always summarize the same way. Returns metadata only (table names and counts), never row values, and requires the same audit:read permission the list and export endpoints do.'
   tags:
     - Agents
   parameters:

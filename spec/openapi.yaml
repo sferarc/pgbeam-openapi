@@ -1,39 +1,24 @@
 openapi: 3.0.0
 info:
   title: PgBeam Control Plane API
-  description: >
+  description: |
     REST API for the PgBeam multi-tenant PostgreSQL proxy platform.
-
-    Manages projects, database connections, cache/pool configuration, and
-    regions.
-
+    Manages projects, database connections, cache/pool configuration, and regions.
 
     The API is versioned in the URL path (`/v1/...`). What a version guarantees,
-
     how long a deprecated endpoint keeps answering, and how a deprecation is
-
     announced are documented in the API lifecycle policy:
-
     https://pgbeam.com/docs/api-lifecycle
 
-
     A deprecated operation is marked `deprecated: true` here and its responses
-
     carry the `Deprecation` (RFC 9745) and `Sunset` (RFC 8594) headers, plus a
-
     `Link` to the policy and, when there is one, to its replacement.
 
-
     Operations that create a resource or mint a secret accept an
-
     `Idempotency-Key` request header, so a retry after a lost response replays
-
     the original result instead of creating a second record. The operations that
-
     take one declare the header as a parameter. Retries, caching rules and the
-
     409 a reused key with a changed body returns are documented at
-
     https://pgbeam.com/docs/api/response-conventions#idempotency
   version: 1.0.0
   license:
@@ -84,9 +69,7 @@ tags:
     description: Migration safety linting for schema changes
     x-icon: FileCog
   - name: Payments
-    description: >-
-      Machine Payments Protocol (HTTP 402): priced resources an agent can buy on
-      its own, with no human in the loop.
+    description: 'Machine Payments Protocol (HTTP 402): priced resources an agent can buy on its own, with no human in the loop.'
     x-icon: CreditCard
   - name: Analytics
     description: Usage metrics, billing data, and query insights
@@ -98,9 +81,7 @@ tags:
     description: Account data, privacy controls, and onboarding
     x-icon: CircleUser
   - name: Demo
-    description: >-
-      Unauthenticated demo credentials against PgBeam's own read-only dataset,
-      so an agent can run the policy engine before it has an account.
+    description: Unauthenticated demo credentials against PgBeam's own read-only dataset, so an agent can run the policy engine before it has an account.
     x-icon: FlaskConical
   - name: Support
     description: Support case management
@@ -289,9 +270,7 @@ components:
       type: http
       scheme: bearer
       bearerFormat: APIKey
-      description: >-
-        API key issued via the dashboard. Pass it as `Authorization: Bearer
-        <api-key>`.
+      description: 'API key issued via the dashboard. Pass it as `Authorization: Bearer <api-key>`.'
 x-iac-resources:
   Project:
     description: Manages a PgBeam project with a primary database.
@@ -355,12 +334,7 @@ x-iac-resources:
     soft-delete:
       spend_limit: null
   AgentCredential:
-    description: >-
-      Manages a scoped agent credential (a PgBeam-issued Postgres login plus a
-      hosted MCP token) for an AI agent. The connection string and MCP token are
-      one-time secrets returned only at creation and exposed as sensitive
-      computed outputs; they cannot be retrieved again. To rotate the secrets,
-      taint/replace the resource (or use the rotate endpoint out of band).
+    description: Manages a scoped agent credential (a PgBeam-issued Postgres login plus a hosted MCP token) for an AI agent. The connection string and MCP token are one-time secrets returned only at creation and exposed as sensitive computed outputs; they cannot be retrieved again. To rotate the secrets, taint/replace the resource (or use the rotate endpoint out of band).
     operations:
       create: createAgentCredential
       read: getAgentCredential
@@ -370,15 +344,11 @@ x-iac-resources:
     extra-outputs:
       connection_string:
         path: connection_string
-        description: >-
-          One-time guarded Postgres connection string for this agent credential
-          (shown once).
+        description: One-time guarded Postgres connection string for this agent credential (shown once).
         sensitive: true
       mcp_url:
         path: mcp_url
-        description: >-
-          Hosted agent-database MCP endpoint for this project. Use with the
-          mcp_token as a bearer token.
+        description: Hosted agent-database MCP endpoint for this project. Use with the mcp_token as a bearer token.
       mcp_token:
         path: mcp_token
         description: One-time bearer token for the hosted MCP endpoint (shown once).
@@ -389,14 +359,7 @@ x-iac-resources:
       list-query-params:
         page_size: 100
   PolicyProfile:
-    description: >-
-      Manages a policy profile: a named bundle of agent-gateway enforcement
-      rules (access mode, table allow/deny lists, statement-kind rules, PII
-      masking rules, per-relation row filters, query/egress budgets, write mode,
-      approvals, and migration safety) attached to agent credentials and
-      enforced in the PG wire protocol. Nested-list fields (masking_rules,
-      row_filters) and the nested statement_rules object are expressed as
-      structured config.
+    description: 'Manages a policy profile: a named bundle of agent-gateway enforcement rules (access mode, table allow/deny lists, statement-kind rules, PII masking rules, per-relation row filters, query/egress budgets, write mode, approvals, and migration safety) attached to agent credentials and enforced in the PG wire protocol. Nested-list fields (masking_rules, row_filters) and the nested statement_rules object are expressed as structured config.'
     operations:
       create: createPolicyProfile
       read: getPolicyProfile
@@ -409,10 +372,7 @@ x-iac-resources:
       list-query-params:
         page_size: 100
   WebhookEndpoint:
-    description: >-
-      Manages a webhook endpoint that receives project audit and anomaly event
-      deliveries. The signing secret is write-only and never returned by the
-      API.
+    description: Manages a webhook endpoint that receives project audit and anomaly event deliveries. The signing secret is write-only and never returned by the API.
     operations:
       create: createWebhookEndpoint
       read: getWebhookEndpoint
@@ -425,12 +385,7 @@ x-iac-resources:
       list-query-params:
         page_size: 100
   SelfHostEnrollment:
-    description: >-
-      Manages a self-host (BYOC) enrollment: a token a self-hosted proxy uses to
-      authenticate to the control plane's config/audit stream. The token is a
-      one-time secret returned only at creation and exposed as a sensitive
-      computed output; it cannot be retrieved again. To rotate the token,
-      replace the resource. Deletion revokes the enrollment.
+    description: 'Manages a self-host (BYOC) enrollment: a token a self-hosted proxy uses to authenticate to the control plane''s config/audit stream. The token is a one-time secret returned only at creation and exposed as a sensitive computed output; it cannot be retrieved again. To rotate the token, replace the resource. Deletion revokes the enrollment.'
     operations:
       create: createSelfHostEnrollment
       delete: revokeSelfHostEnrollment
@@ -438,18 +393,10 @@ x-iac-resources:
     extra-outputs:
       token:
         path: token
-        description: >-
-          One-time enrollment token (pbh_...) for the self-hosted proxy's
-          GRPC_AUTH_TOKEN (shown once).
+        description: One-time enrollment token (pbh_...) for the self-hosted proxy's GRPC_AUTH_TOKEN (shown once).
         sensitive: true
   Honeytoken:
-    description: >-
-      Manages a honeytoken: a decoy (canary) relation that no legitimate query
-      should ever touch. Any agent statement referencing it is blocked and
-      recorded as a canary_tripped audit event; the kill action additionally
-      disables the tripping credential via the kill-switch. The relation does
-      not have to exist in the upstream database: enforcement is by name, in the
-      wire protocol, before the statement reaches Postgres.
+    description: 'Manages a honeytoken: a decoy (canary) relation that no legitimate query should ever touch. Any agent statement referencing it is blocked and recorded as a canary_tripped audit event; the kill action additionally disables the tripping credential via the kill-switch. The relation does not have to exist in the upstream database: enforcement is by name, in the wire protocol, before the statement reaches Postgres.'
     operations:
       create: createHoneytoken
       read: getHoneytoken
@@ -457,17 +404,7 @@ x-iac-resources:
       delete: deleteHoneytoken
       list: listHoneytokens
   AnomalyRule:
-    description: >-
-      Manages an anomaly rule: the sensitivity of one detection metric for one
-      project, or for one agent credential in it. Without a rule every metric
-      resolves to the deployment default, so a credential that legitimately runs
-      at 3am cannot be exempted and a noisy one cannot be loosened. Note the
-      polarity of enabled: the rule IS the switch, so enabled=false silences the
-      metric for that scope rather than deactivating the rule. One rule exists
-      per (project, credential, metric); a second one for the same scope is a
-      conflict. Detection runs in the control plane and re-reads the rules on
-      every pass, so a write takes effect at the next detection pass rather than
-      being pushed to the proxy.
+    description: 'Manages an anomaly rule: the sensitivity of one detection metric for one project, or for one agent credential in it. Without a rule every metric resolves to the deployment default, so a credential that legitimately runs at 3am cannot be exempted and a noisy one cannot be loosened. Note the polarity of enabled: the rule IS the switch, so enabled=false silences the metric for that scope rather than deactivating the rule. One rule exists per (project, credential, metric); a second one for the same scope is a conflict. Detection runs in the control plane and re-reads the rules on every pass, so a write takes effect at the next detection pass rather than being pushed to the proxy.'
     operations:
       create: createAnomalyRule
       read: getAnomalyRule
@@ -475,15 +412,7 @@ x-iac-resources:
       delete: deleteAnomalyRule
       list: listAnomalyRules
   ApprovalRule:
-    description: >-
-      Manages an approval rule: a named, project-scoped rule that sends the
-      agent statements it matches to a human for approval, whatever the policy
-      profile's approval_mode says. A rule can only add approval; no rule can
-      exempt a statement from approval_mode. Match on statement kinds, a schema,
-      a relation, and optionally a minimum affected-row count. The name is shown
-      to the reviewer on every approval request the rule holds and must be
-      unique within the project. enabled=false switches the rule off. A write is
-      pushed to connected data planes immediately.
+    description: 'Manages an approval rule: a named, project-scoped rule that sends the agent statements it matches to a human for approval, whatever the policy profile''s approval_mode says. A rule can only add approval; no rule can exempt a statement from approval_mode. Match on statement kinds, a schema, a relation, and optionally a minimum affected-row count. The name is shown to the reviewer on every approval request the rule holds and must be unique within the project. enabled=false switches the rule off. A write is pushed to connected data planes immediately.'
     operations:
       create: createApprovalRule
       read: getApprovalRule
@@ -491,16 +420,7 @@ x-iac-resources:
       delete: deleteApprovalRule
       list: listApprovalRules
   QueryTemplate:
-    description: >-
-      Manages a query template: a named, parameterized statement, scoped to a
-      project, that a policy profile set to admit templates only lets its
-      credentials run in place of raw SQL. A template admits a statement; it
-      never grants access, so a statement it admits still meets the credential's
-      whole policy. The sql is validated on every write and must be exactly one
-      SELECT, INSERT, UPDATE or DELETE whose placeholders ($1, $2, ...) match
-      params in order. The name must be unique within the project. enabled=false
-      withdraws the template. A write is pushed to connected data planes
-      immediately.
+    description: 'Manages a query template: a named, parameterized statement, scoped to a project, that a policy profile set to admit templates only lets its credentials run in place of raw SQL. A template admits a statement; it never grants access, so a statement it admits still meets the credential''s whole policy. The sql is validated on every write and must be exactly one SELECT, INSERT, UPDATE or DELETE whose placeholders ($1, $2, ...) match params in order. The name must be unique within the project. enabled=false withdraws the template. A write is pushed to connected data planes immediately.'
     operations:
       create: createQueryTemplate
       read: getQueryTemplate

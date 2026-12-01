@@ -11,9 +11,7 @@ parameters:
 delete:
   operationId: revokeSelfHostEnrollment
   summary: Revoke a self-host enrollment
-  description: >-
-    Revokes an enrollment so its token can no longer authenticate a proxy.
-    Connected proxies keep their last-known config until they reconnect.
+  description: Revokes an enrollment so its token can no longer authenticate a proxy. Connected proxies keep their last-known config until they reconnect.
   tags:
     - Platform
   responses:

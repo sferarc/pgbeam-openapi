@@ -1,7 +1,5 @@
 type: object
-description: >-
-  Vercel Marketplace installation status for an organization, including its
-  resources.
+description: Vercel Marketplace installation status for an organization, including its resources.
 required:
   - installation_id
   - vercel_account_id

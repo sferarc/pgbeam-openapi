@@ -19,7 +19,5 @@ properties:
     example: acme-corp
   role:
     type: string
-    description: >-
-      The caller's role within the organization. Omitted for organization-scoped
-      API keys, which act as the organization itself rather than as a member.
+    description: The caller's role within the organization. Omitted for organization-scoped API keys, which act as the organization itself rather than as a member.
     example: owner

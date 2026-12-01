@@ -56,10 +56,7 @@ properties:
     example: 500
   spend_capped:
     type: boolean
-    description: >-
-      Whether the organization has hit its spend limit and agent access is
-      paused at the proxy. Lifts automatically when usage resets for the new
-      billing period, or immediately when the spend limit is raised or removed.
+    description: Whether the organization has hit its spend limit and agent access is paused at the proxy. Lifts automatically when usage resets for the new billing period, or immediately when the spend limit is raised or removed.
   spend_capped_at:
     type: string
     format: date-time

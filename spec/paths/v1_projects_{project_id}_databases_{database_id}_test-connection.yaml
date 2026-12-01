@@ -4,9 +4,7 @@ parameters:
 post:
   operationId: testDatabaseConnection
   summary: Test database connection
-  description: >-
-    Attempts to connect to the upstream database using the stored credentials
-    and returns the result.
+  description: Attempts to connect to the upstream database using the stored credentials and returns the result.
   tags:
     - Databases
   responses:

@@ -20,9 +20,7 @@ properties:
     description: Asset contract or symbol the amount is denominated in.
   amount:
     type: string
-    description: >-
-      Amount owed, as a decimal string in the asset's smallest unit, so no
-      precision is lost in JSON.
+    description: Amount owed, as a decimal string in the asset's smallest unit, so no precision is lost in JSON.
     example: '1000000'
   currency:
     type: string

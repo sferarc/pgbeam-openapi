@@ -1,7 +1,5 @@
 type: object
-description: >-
-  Request body for creating a project and its primary database, which are
-  created atomically.
+description: Request body for creating a project and its primary database, which are created atomically.
 required:
   - name
   - org_id
@@ -45,9 +43,8 @@ properties:
     default: aws
   self_hosted:
     type: boolean
-    description: >
-      Mark this project as running on a self-hosted (BYOC) data plane in the
-      customer's own VPC/cluster. Requires the Scale or enterprise plan.
+    description: |
+      Mark this project as running on a self-hosted (BYOC) data plane in the customer's own VPC/cluster. Requires the Scale or enterprise plan.
     default: false
   database:
     $ref: ./CreateDatabaseRequest.yaml

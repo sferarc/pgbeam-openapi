@@ -1,10 +1,5 @@
 type: string
-description: >-
-  Machine-readable identity of the error condition. This is the value to branch
-  on: it is stable across wording changes, and it distinguishes conditions that
-  share a status code (a permissions denial from a plan limit, a duplicate name
-  from a state conflict). New codes are added for new conditions, so treat the
-  set as open and fall back on the status.
+description: 'Machine-readable identity of the error condition. This is the value to branch on: it is stable across wording changes, and it distinguishes conditions that share a status code (a permissions denial from a plan limit, a duplicate name from a state conflict). New codes are added for new conditions, so treat the set as open and fall back on the status.'
 enum:
   - INVALID_INPUT
   - UNSUPPORTED_MEDIA_TYPE

@@ -7,29 +7,23 @@ properties:
   name:
     type: string
     pattern: ^[a-z][a-z0-9_]{0,62}$
-    description: >
-      Name an agent invokes the template by. A lower-case identifier starting
-      with a letter, at most 63 characters, unique within the project.
+    description: |
+      Name an agent invokes the template by. A lower-case identifier starting with a letter, at most 63 characters, unique within the project.
     example: open_orders_for_customer
   description:
     type: string
     maxLength: 1000
     default: ''
-    description: >
-      What the template is for, shown to an agent that lists the templates.
-      Defaults to empty.
+    description: |
+      What the template is for, shown to an agent that lists the templates. Defaults to empty.
     example: Open orders for one customer, newest first.
   sql:
     type: string
     minLength: 1
     maxLength: 16384
-    description: >
-      The statement, with its parameters as $1, $2 and so on. Exactly one
-      SELECT, INSERT, UPDATE or DELETE, at most 16384 bytes. Every placeholder
-      must be declared in params and every declared parameter must be used.
-    example: >-
-      SELECT id, total FROM orders WHERE customer_id = $1 AND status = 'open'
-      ORDER BY created_at DESC
+    description: |
+      The statement, with its parameters as $1, $2 and so on. Exactly one SELECT, INSERT, UPDATE or DELETE, at most 16384 bytes. Every placeholder must be declared in params and every declared parameter must be used.
+    example: SELECT id, total FROM orders WHERE customer_id = $1 AND status = 'open' ORDER BY created_at DESC
   params:
     type: array
     maxItems: 32
@@ -39,14 +33,12 @@ properties:
   include_sql:
     type: boolean
     default: false
-    description: >
-      True shows the SQL text to an agent that lists the templates. Defaults to
-      false, since a WHERE clause can itself be sensitive.
+    description: |
+      True shows the SQL text to an agent that lists the templates. Defaults to false, since a WHERE clause can itself be sensitive.
     example: false
   enabled:
     type: boolean
     default: true
-    description: >
-      Defaults to true, so a template is admitted as soon as it is written.
-      False saves it withdrawn.
+    description: |
+      Defaults to true, so a template is admitted as soon as it is written. False saves it withdrawn.
     example: true

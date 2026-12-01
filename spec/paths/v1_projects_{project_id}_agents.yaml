@@ -4,10 +4,7 @@ post:
   operationId: createAgentCredential
   x-feature-flag: agent-gateway
   summary: Create an agent credential
-  description: >-
-    Issues a scoped Postgres login and hosted MCP token for an AI agent. The
-    connection string and MCP token are returned once and cannot be retrieved
-    again.
+  description: Issues a scoped Postgres login and hosted MCP token for an AI agent. The connection string and MCP token are returned once and cannot be retrieved again.
   tags:
     - Agents
   parameters:

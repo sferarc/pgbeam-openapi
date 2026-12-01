@@ -1,7 +1,5 @@
 type: object
-description: >-
-  An RFC 9457 problem detail, served as `application/problem+json`. Every error
-  the API returns has this shape.
+description: An RFC 9457 problem detail, served as `application/problem+json`. Every error the API returns has this shape.
 required:
   - type
   - title
@@ -11,10 +9,7 @@ properties:
   type:
     type: string
     format: uri
-    description: >-
-      URI identifying the error condition. It resolves to that condition's entry
-      in the published error catalog. This is the RFC 9457 identifier; `code` is
-      the same identity as a short token.
+    description: URI identifying the error condition. It resolves to that condition's entry in the published error catalog. This is the RFC 9457 identifier; `code` is the same identity as a short token.
     example: https://pgbeam.com/docs/api/errors/plan-limit-reached
   title:
     type: string
@@ -26,9 +21,7 @@ properties:
     example: 403
   detail:
     type: string
-    description: >-
-      Human-readable explanation specific to this occurrence. Written for a
-      person; branch on `code` or `type` rather than on this string.
+    description: Human-readable explanation specific to this occurrence. Written for a person; branch on `code` or `type` rather than on this string.
     example: 'project limit reached: your plan allows 3 projects'
   instance:
     type: string
@@ -38,14 +31,10 @@ properties:
     $ref: ./ErrorCode.yaml
   request_id:
     type: string
-    description: >-
-      Correlation id for this request, also returned in the `X-Request-Id`
-      header. Quote it when reporting a problem.
+    description: Correlation id for this request, also returned in the `X-Request-Id` header. Quote it when reporting a problem.
     example: 9f8a1c2b3d4e5f60
   errors:
     type: array
-    description: >-
-      Field-level detail, present when the request failed validation. Each entry
-      names the part of the request that was rejected.
+    description: Field-level detail, present when the request failed validation. Each entry names the part of the request that was rejected.
     items:
       $ref: ./FieldError.yaml

@@ -1,7 +1,6 @@
 type: object
-description: >
-  A decoy (canary) relation. Any agent statement that references it is blocked
-  (fail closed) and recorded as a canary_tripped audit event.
+description: |
+  A decoy (canary) relation. Any agent statement that references it is blocked (fail closed) and recorded as a canary_tripped audit event.
 required:
   - id
   - project_id
@@ -21,9 +20,8 @@ properties:
   schema_name:
     type: string
     nullable: true
-    description: >
-      Optional schema. Null matches the unqualified/public form, mirroring the
-      relation allowlist normalization.
+    description: |
+      Optional schema. Null matches the unqualified/public form, mirroring the relation allowlist normalization.
     example: public
   relation_name:
     type: string
@@ -34,10 +32,8 @@ properties:
     enum:
       - audit_only
       - kill
-    description: >
-      Response when tripped. audit_only blocks the statement, records the event,
-      and fires webhooks. kill additionally disables the tripping credential via
-      the kill-switch.
+    description: |
+      Response when tripped. audit_only blocks the statement, records the event, and fires webhooks. kill additionally disables the tripping credential via the kill-switch.
   created_at:
     type: string
     format: date-time

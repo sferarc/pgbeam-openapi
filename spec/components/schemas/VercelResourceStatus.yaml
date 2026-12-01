@@ -1,7 +1,5 @@
 type: object
-description: >-
-  A PgBeam project provisioned as a Vercel Marketplace resource, with
-  current-period usage.
+description: A PgBeam project provisioned as a Vercel Marketplace resource, with current-period usage.
 required:
   - resource_id
   - project_id

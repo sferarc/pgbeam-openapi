@@ -41,15 +41,11 @@ properties:
   overage_per_1k:
     type: number
     format: double
-    description: >-
-      Price in USD for each 1,000 queries over the daily quota. 0 means the
-      quota is a hard cap and no query overage is billed.
+    description: Price in USD for each 1,000 queries over the daily quota. 0 means the quota is a hard cap and no query overage is billed.
   overage_per_gb:
     type: number
     format: double
-    description: >-
-      Price in USD for each GB transferred over the monthly quota. 0 means the
-      quota is a hard cap and no transfer overage is billed.
+    description: Price in USD for each GB transferred over the monthly quota. 0 means the quota is a hard cap and no transfer overage is billed.
   max_query_shapes:
     type: integer
     description: Maximum query shapes in cache rules. 0 means unlimited.
@@ -68,14 +64,10 @@ properties:
   sandbox_max_upstream_bytes:
     type: integer
     format: int64
-    description: >-
-      Maximum upstream source-database size a sandbox base sync accepts, in
-      bytes. 0 means no limit.
+    description: Maximum upstream source-database size a sandbox base sync accepts, in bytes. 0 means no limit.
   sandbox_idle_seconds:
     type: integer
     description: Idle time before an instant (sandbox) branch scales to zero, in seconds.
   sandbox_ttl_seconds:
     type: integer
-    description: >-
-      Lifetime of an instant (sandbox) branch before the TTL sweep discards it,
-      in seconds.
+    description: Lifetime of an instant (sandbox) branch before the TTL sweep discards it, in seconds.

@@ -1,8 +1,5 @@
 type: object
-description: >-
-  Where the caller stands against the free daily allowance and any units it has
-  paid for. Reported on every answered scan so a caller can see the 402 coming
-  instead of being surprised by it.
+description: Where the caller stands against the free daily allowance and any units it has paid for. Reported on every answered scan so a caller can see the 402 coming instead of being surprised by it.
 required:
   - free_limit
   - free_remaining
@@ -19,9 +16,7 @@ properties:
     example: 97
   paid_remaining:
     type: integer
-    description: >-
-      Purchased scans left, after this one. Free allowance is spent first, so
-      this only moves once the daily allowance is gone.
+    description: Purchased scans left, after this one. Free allowance is spent first, so this only moves once the daily allowance is gone.
     example: 0
   resets_at:
     type: string

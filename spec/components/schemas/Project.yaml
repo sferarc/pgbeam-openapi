@@ -47,18 +47,13 @@ properties:
     readOnly: true
   self_hosted:
     type: boolean
-    description: >
-      When true, this project's data plane runs in the customer's own
-      VPC/cluster (BYOC): the control plane does not provision hosted infra, and
-      a self-hosted proxy dials home over the config/audit gRPC stream. Requires
-      the Scale or enterprise plan.
+    description: |
+      When true, this project's data plane runs in the customer's own VPC/cluster (BYOC): the control plane does not provision hosted infra, and a self-hosted proxy dials home over the config/audit gRPC stream. Requires the Scale or enterprise plan.
     readOnly: true
     example: false
   proxy_host:
     type: string
-    description: >-
-      Proxy hostname for connecting through PgBeam (e.g.,
-      myproject.proxy.pgbeam.app).
+    description: Proxy hostname for connecting through PgBeam (e.g., myproject.proxy.pgbeam.app).
     readOnly: true
   queries_per_second:
     type: integer
@@ -73,9 +68,7 @@ properties:
     format: int32
     minimum: 0
     maximum: 2147483647
-    description: >-
-      Burst allowance above the steady-state rate. 0 uses queries_per_second as
-      burst.
+    description: Burst allowance above the steady-state rate. 0 uses queries_per_second as burst.
     readOnly: true
     example: 200
   max_connections:
@@ -88,11 +81,8 @@ properties:
     example: 500
   allowed_cidrs:
     type: array
-    description: >
-      IP filtering rules as CIDR ranges with optional labels. When non-empty,
-      only connections from matching IPs are accepted. Empty array means all IPs
-      are allowed (default). Both IPv4 (e.g. 10.0.0.0/8) and IPv6 (e.g.
-      2001:db8::/32) are supported.
+    description: |
+      IP filtering rules as CIDR ranges with optional labels. When non-empty, only connections from matching IPs are accepted. Empty array means all IPs are allowed (default). Both IPv4 (e.g. 10.0.0.0/8) and IPv6 (e.g. 2001:db8::/32) are supported.
     example:
       - cidr: 10.0.0.0/8
         label: VPC
@@ -104,18 +94,14 @@ properties:
   default_policy_profile_id:
     type: string
     nullable: true
-    description: >-
-      When set, passthrough/human connections are enforced against this policy
-      profile.
+    description: When set, passthrough/human connections are enforced against this policy profile.
     example: pol_01h455vb4pex5vsknk084sn02q
   residency:
     $ref: ./DataResidency.yaml
   agents_disabled:
     type: boolean
-    description: >
-      Project-level kill-switch. When true, ALL agent-credential connections to
-      this project are blocked at the proxy and live agent sessions are dropped
-      within seconds. Passthrough/human connections are unaffected.
+    description: |
+      Project-level kill-switch. When true, ALL agent-credential connections to this project are blocked at the proxy and live agent sessions are dropped within seconds. Passthrough/human connections are unaffected.
     example: false
   database_count:
     type: integer
@@ -123,9 +109,7 @@ properties:
     readOnly: true
   active_connections:
     type: integer
-    description: >-
-      Current active connections (latest metrics snapshot). 0 when no metrics
-      data.
+    description: Current active connections (latest metrics snapshot). 0 when no metrics data.
     readOnly: true
   status:
     $ref: ./ProjectStatus.yaml

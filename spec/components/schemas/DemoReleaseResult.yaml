@@ -10,9 +10,7 @@ properties:
     description: The session that was released.
   released:
     type: boolean
-    description: >-
-      True when this call released the session. False when it had already
-      expired or been released, which is not an error.
+    description: True when this call released the session. False when it had already expired or been released, which is not an error.
   live_sessions:
     type: integer
     description: Demo credentials still live after this release.

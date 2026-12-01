@@ -4,13 +4,7 @@ get:
   operationId: verifyAuditChain
   x-feature-flag: agent-gateway
   summary: Verify the tamper-evident audit chain
-  description: >-
-    Recomputes the project's audit hash chain over an optional time range and
-    reports whether it is intact. Each audit entry is linked to its predecessor
-    with a SHA-256 hash, so editing or deleting any row breaks the chain. On a
-    break, the response reports the first sequence number where a tampered or
-    deleted entry was detected. Requires the same audit:read permission as the
-    list and export endpoints.
+  description: Recomputes the project's audit hash chain over an optional time range and reports whether it is intact. Each audit entry is linked to its predecessor with a SHA-256 hash, so editing or deleting any row breaks the chain. On a break, the response reports the first sequence number where a tampered or deleted entry was detected. Requires the same audit:read permission as the list and export endpoints.
   tags:
     - Agents
   parameters:

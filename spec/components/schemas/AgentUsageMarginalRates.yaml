@@ -1,8 +1,5 @@
 type: object
-description: >-
-  The organization's plan limits and marginal overage rates, resolved for both
-  of the zero meanings a limit carries. Supplied as context for a caller that
-  wants to price usage itself; this endpoint deliberately prices nothing.
+description: The organization's plan limits and marginal overage rates, resolved for both of the zero meanings a limit carries. Supplied as context for a caller that wants to price usage itself; this endpoint deliberately prices nothing.
 required:
   - plan
   - queries_per_day
@@ -26,19 +23,14 @@ properties:
   overage_per_1k_queries:
     type: number
     format: double
-    description: >-
-      Rate per 1000 queries past the limit. Zero means the plan is a hard cap
-      with no overage purchased, which is a different thing from no limit.
+    description: Rate per 1000 queries past the limit. Zero means the plan is a hard cap with no overage purchased, which is a different thing from no limit.
   overage_per_gb:
     type: number
     format: double
     description: Rate per GB past the limit. Zero means a hard cap with no overage.
   query_overage_billable:
     type: boolean
-    description: >-
-      True only when a query limit exists and overage past it was purchased.
-      Both gates resolved, so a caller cannot reproduce the bug where an
-      organization with unlimited queries had its whole usage metered.
+    description: True only when a query limit exists and overage past it was purchased. Both gates resolved, so a caller cannot reproduce the bug where an organization with unlimited queries had its whole usage metered.
   bytes_overage_billable:
     type: boolean
     description: True only when a bytes limit exists and overage past it was purchased.

@@ -1,10 +1,7 @@
 get:
   operationId: exportAccountData
   summary: Export account data
-  description: >-
-    Returns all personal data associated with the authenticated user in a
-    structured JSON format. Supports GDPR data portability and CCPA right to
-    know. Audit logs are limited to the most recent 1000 entries.
+  description: Returns all personal data associated with the authenticated user in a structured JSON format. Supports GDPR data portability and CCPA right to know. Audit logs are limited to the most recent 1000 entries.
   tags:
     - Account
   parameters:

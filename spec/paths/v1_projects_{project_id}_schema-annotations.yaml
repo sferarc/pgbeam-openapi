@@ -3,9 +3,8 @@ parameters:
 get:
   operationId: listSchemaAnnotations
   summary: List schema annotations
-  description: >
-    Lists the project's human-written table and column descriptions. These are
-    surfaced to connected agents through the MCP schema catalog.
+  description: |
+    Lists the project's human-written table and column descriptions. These are surfaced to connected agents through the MCP schema catalog.
   tags:
     - SchemaAnnotations
   parameters:
@@ -39,10 +38,8 @@ get:
 put:
   operationId: putSchemaAnnotation
   summary: Create or replace a schema annotation
-  description: >
-    Attaches an operator-written description to a table (omit column_name) or a
-    column. Keyed by (schema_name, table_name, column_name); an existing
-    annotation with the same key is replaced.
+  description: |
+    Attaches an operator-written description to a table (omit column_name) or a column. Keyed by (schema_name, table_name, column_name); an existing annotation with the same key is replaced.
   tags:
     - SchemaAnnotations
   requestBody:
@@ -77,10 +74,8 @@ put:
 delete:
   operationId: deleteSchemaAnnotation
   summary: Delete a schema annotation
-  description: >
-    Removes a single annotation identified by its natural key. Omit column_name
-    to delete a table-level annotation, and omit schema_name to match the
-    unqualified form.
+  description: |
+    Removes a single annotation identified by its natural key. Omit column_name to delete a table-level annotation, and omit schema_name to match the unqualified form.
   tags:
     - SchemaAnnotations
   parameters:

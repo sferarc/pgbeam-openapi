@@ -4,9 +4,7 @@ post:
   operationId: createCustomDomain
   x-feature-flag: custom-domains
   summary: Add a custom domain
-  description: >-
-    Registers a new custom domain for the project. Returns DNS verification
-    instructions. Requires a Scale or Enterprise plan.
+  description: Registers a new custom domain for the project. Returns DNS verification instructions. Requires a Scale or Enterprise plan.
   tags:
     - Projects
   parameters:

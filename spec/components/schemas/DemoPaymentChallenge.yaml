@@ -1,7 +1,5 @@
 type: object
-description: >-
-  The 402 body for a paid demo tier: what is being sold, and how to pay for it.
-  Settle it and replay the request with payment_proof set.
+description: 'The 402 body for a paid demo tier: what is being sold, and how to pay for it. Settle it and replay the request with payment_proof set.'
 required:
   - resource
   - tier

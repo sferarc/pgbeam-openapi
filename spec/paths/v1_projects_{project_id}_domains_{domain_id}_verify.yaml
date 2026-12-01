@@ -5,9 +5,7 @@ post:
   operationId: verifyCustomDomain
   x-feature-flag: custom-domains
   summary: Verify custom domain DNS
-  description: >-
-    Checks DNS TXT record to verify domain ownership. Updates domain status on
-    success. Requires a Scale or Enterprise plan.
+  description: Checks DNS TXT record to verify domain ownership. Updates domain status on success. Requires a Scale or Enterprise plan.
   tags:
     - Projects
   responses:

@@ -5,16 +5,7 @@ get:
   operationId: getPolicyStatementKinds
   x-feature-flag: agent-gateway
   summary: List the statement kinds a policy permits
-  description: >-
-    Returns, for every statement kind the proxy classifies, whether this policy
-    permits a statement of that kind, and when it does not, the rule and reason
-    the proxy would refuse it with. The answer comes from the data plane's own
-    policy engine rather than from the stored fields, so it resolves them the
-    way enforcement does: COPY is refused whatever the allowlist says, deny
-    beats allow, read_only is a ceiling the allowlist cannot lift, and an
-    unclassified statement fails closed unless "other" is allowlisted. Each kind
-    is judged on its own, with no relations and a WHERE clause, so table lists,
-    masking, budgets and the other floors are not part of these verdicts.
+  description: 'Returns, for every statement kind the proxy classifies, whether this policy permits a statement of that kind, and when it does not, the rule and reason the proxy would refuse it with. The answer comes from the data plane''s own policy engine rather than from the stored fields, so it resolves them the way enforcement does: COPY is refused whatever the allowlist says, deny beats allow, read_only is a ceiling the allowlist cannot lift, and an unclassified statement fails closed unless "other" is allowlisted. Each kind is judged on its own, with no relations and a WHERE clause, so table lists, masking, budgets and the other floors are not part of these verdicts.'
   tags:
     - Policies
   responses:

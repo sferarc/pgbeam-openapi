@@ -9,9 +9,7 @@ properties:
   enabled:
     type: boolean
     default: true
-    description: >-
-      Whether query caching is enabled. When false, all queries bypass the
-      cache.
+    description: Whether query caching is enabled. When false, all queries bypass the cache.
   ttl_seconds:
     type: integer
     minimum: 0

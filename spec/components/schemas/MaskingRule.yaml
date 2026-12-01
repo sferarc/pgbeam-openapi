@@ -7,9 +7,7 @@ required:
 properties:
   table:
     type: string
-    description: >-
-      Relation name, optionally schema-qualified (e.g. "public.users" or
-      "users").
+    description: Relation name, optionally schema-qualified (e.g. "public.users" or "users").
     example: users
   column:
     type: string
@@ -23,8 +21,4 @@ properties:
       - hash
       - last4
       - email_domain
-    description: >-
-      How to mask. redact replaces with a token, null returns NULL, hash returns
-      a SHA-256 hex, last4 keeps the final four characters behind "****", and
-      email_domain keeps the domain behind "****@". A value too short for last4
-      or not shaped like an email for email_domain is redacted instead.
+    description: How to mask. redact replaces with a token, null returns NULL, hash returns a SHA-256 hex, last4 keeps the final four characters behind "****", and email_domain keeps the domain behind "****@". A value too short for last4 or not shaped like an email for email_domain is redacted instead.

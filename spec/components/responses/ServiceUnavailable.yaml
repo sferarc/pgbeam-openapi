@@ -1,6 +1,4 @@
-description: >-
-  The service is temporarily unable to answer. `code` is `SERVICE_UNAVAILABLE`.
-  Safe to retry after the delay in `Retry-After`.
+description: The service is temporarily unable to answer. `code` is `SERVICE_UNAVAILABLE`. Safe to retry after the delay in `Retry-After`.
 headers:
   Retry-After:
     description: Seconds to wait before retrying.

@@ -1,10 +1,5 @@
 type: object
-description: >-
-  A least-privilege policy derived from an agent credential's recorded audit
-  history, together with the replay diff that proves the candidate would not
-  newly block any statement the credential legitimately ran. Advisory only: this
-  endpoint never creates, updates, or otherwise mutates a policy or a
-  credential. A good recommendation has replay.summary.newly_blocked == 0.
+description: 'A least-privilege policy derived from an agent credential''s recorded audit history, together with the replay diff that proves the candidate would not newly block any statement the credential legitimately ran. Advisory only: this endpoint never creates, updates, or otherwise mutates a policy or a credential. A good recommendation has replay.summary.newly_blocked == 0.'
 required:
   - sufficient_history
   - observed_queries
@@ -14,24 +9,17 @@ required:
 properties:
   sufficient_history:
     type: boolean
-    description: >-
-      True when there was enough parseable, executed traffic to derive a
-      candidate. When false, candidate and replay are omitted and message
-      explains why no recommendation could be made.
+    description: True when there was enough parseable, executed traffic to derive a candidate. When false, candidate and replay are omitted and message explains why no recommendation could be made.
   message:
     type: string
-    description: >-
-      Present when sufficient_history is false; a clear explanation of why no
-      recommendation could be produced (e.g. no executed traffic in the window).
+    description: Present when sufficient_history is false; a clear explanation of why no recommendation could be produced (e.g. no executed traffic in the window).
   candidate:
     $ref: ./PolicyProfileInput.yaml
   replay:
     $ref: ./PolicyReplayResult.yaml
   observed_queries:
     type: integer
-    description: >-
-      Distinct executed query shapes the candidate was derived from (blocked
-      attempts are excluded from derivation).
+    description: Distinct executed query shapes the candidate was derived from (blocked attempts are excluded from derivation).
   observed_entries:
     type: integer
     format: int64
@@ -46,8 +34,6 @@ properties:
     description: End of the analyzed traffic window (exclusive).
   notes:
     type: array
-    description: >-
-      Human-readable rationale for each tightening decision (e.g. why the
-      candidate was downgraded to read-only, or how max_rows was chosen).
+    description: Human-readable rationale for each tightening decision (e.g. why the candidate was downgraded to read-only, or how max_rows was chosen).
     items:
       type: string

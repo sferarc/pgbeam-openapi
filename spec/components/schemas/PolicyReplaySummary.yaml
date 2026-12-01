@@ -19,19 +19,10 @@ properties:
     enum:
       - project
       - bound_credentials
-    description: >-
-      Which recorded traffic the replay covered. "project" is every credential
-      in the project, so some replayed queries may belong to credentials this
-      candidate policy does not govern. "bound_credentials" is only the
-      credentials bound to bound_policy_id, which is what actually changes when
-      that policy is saved.
+    description: Which recorded traffic the replay covered. "project" is every credential in the project, so some replayed queries may belong to credentials this candidate policy does not govern. "bound_credentials" is only the credentials bound to bound_policy_id, which is what actually changes when that policy is saved.
   bound_credentials:
     type: integer
-    description: >-
-      How many agent credentials are bound to bound_policy_id. Set only when
-      traffic_scope is bound_credentials. Zero means the policy governs no
-      credential today, so an empty replay is a statement about bindings and not
-      evidence that the change is safe.
+    description: How many agent credentials are bound to bound_policy_id. Set only when traffic_scope is bound_credentials. Zero means the policy governs no credential today, so an empty replay is a statement about bindings and not evidence that the change is safe.
   entries_scanned:
     type: integer
     format: int64
@@ -56,21 +47,13 @@ properties:
     description: Queries the candidate policy would inject a row filter into.
   newly_blocked:
     type: integer
-    description: >-
-      Queries that executed under the recorded policy but the candidate policy
-      would block.
+    description: Queries that executed under the recorded policy but the candidate policy would block.
   newly_allowed:
     type: integer
-    description: >-
-      Queries that were blocked when recorded but the candidate policy would
-      permit.
+    description: Queries that were blocked when recorded but the candidate policy would permit.
   skipped_unparseable:
     type: integer
-    description: >-
-      Distinct queries skipped because the stored statement was truncated at
-      record time and can no longer be parsed faithfully.
+    description: Distinct queries skipped because the stored statement was truncated at record time and can no longer be parsed faithfully.
   truncated:
     type: boolean
-    description: >-
-      True when the window contained more distinct queries than limit; only the
-      newest were replayed.
+    description: True when the window contained more distinct queries than limit; only the newest were replayed.

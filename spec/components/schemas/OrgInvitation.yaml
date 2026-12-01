@@ -10,9 +10,7 @@ required:
 properties:
   id:
     type: string
-    description: >-
-      Unique invitation identifier. Opaque, with no type prefix. Pass it back as
-      `invitation_id`.
+    description: Unique invitation identifier. Opaque, with no type prefix. Pass it back as `invitation_id`.
     example: 9f3c1a7b2e4d6058b1c9d3f5a7e02468
   email:
     type: string

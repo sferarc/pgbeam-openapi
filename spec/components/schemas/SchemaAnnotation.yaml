@@ -1,8 +1,6 @@
 type: object
-description: >
-  A human-written description for a table or column, attached by a project
-  operator and surfaced through the agent-facing MCP catalog. When present it
-  takes precedence over the DB-native comment for the same relation or column.
+description: |
+  A human-written description for a table or column, attached by a project operator and surfaced through the agent-facing MCP catalog. When present it takes precedence over the DB-native comment for the same relation or column.
 required:
   - id
   - project_id
@@ -22,9 +20,8 @@ properties:
   schema_name:
     type: string
     nullable: true
-    description: >
-      Optional schema. Null matches the unqualified form, mirroring the relation
-      allowlist normalization.
+    description: |
+      Optional schema. Null matches the unqualified form, mirroring the relation allowlist normalization.
     example: public
   table_name:
     type: string
